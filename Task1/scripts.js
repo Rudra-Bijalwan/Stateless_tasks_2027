@@ -4,11 +4,17 @@ const search_form = document.getElementById("search-form");
 search_form.addEventListener("submit",async (e)=>{
     try{
         e.preventDefault();
+        const container = document.getElementById("weather-results");
+        container.replaceChildren();
         let location = document.getElementById("location-input").value;
-    
+        
         // locations is array having geographical data of all locations having same name as 
         // submitted by user
         const locations = await geo_info(location);
+        // invalid location
+        if (locations.length === 0){
+            container.innerHTML=`<p>Invalid location.</p>`;
+        }
     
         // iterate over all the matching locations
         for (const place of locations){
@@ -76,9 +82,11 @@ function display(result, place){
     windspeed.textContent = `Wind Speed: ${result.current.wind_speed_10m}${result.current_units.wind_speed_10m}`;
     container.appendChild(windspeed);
 
+    const hr = document.createElement("hr");
+    container.appendChild(hr);
 }
 
-
+// convert the weather code into the corresponding weather condition
 function weatherCode(code) {
     switch (Number(code)) {
         case 0:
