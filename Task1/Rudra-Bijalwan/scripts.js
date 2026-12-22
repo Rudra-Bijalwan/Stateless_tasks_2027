@@ -74,7 +74,12 @@ function display(result, place){
     container.appendChild(location);
 
     const stateCountry = document.createElement("h3");
-    stateCountry.textContent = `${place.admin1}, ${place.country}`;
+    const admin = place.admin1;
+    if (admin!=undefined){
+        stateCountry.textContent = `${place.admin1}, ${place.country}`;
+    }else{
+        stateCountry.textContent = `${place.country}`;
+    }
     container.appendChild(stateCountry);
 
     const weather = document.createElement("h4");
